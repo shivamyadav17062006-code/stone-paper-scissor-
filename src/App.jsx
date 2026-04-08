@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Hand, Gem, FileText, RotateCcw, Flame, Trophy, History, Shield, Info } from 'lucide-react';
+import { Hand, Gem, FileText, RotateCcw, Flame, History, Shield } from 'lucide-react';
 import './App.css';
 
 const MOVES = {
@@ -10,9 +10,9 @@ const MOVES = {
 };
 
 const MOVE_ICONS = {
-  [MOVES.ROCK]: <Gem size={32} />,
-  [MOVES.PAPER]: <FileText size={32} />,
-  [MOVES.SCISSORS]: <Hand size={32} />
+  [MOVES.ROCK]: <Gem size={28} />,
+  [MOVES.PAPER]: <FileText size={28} />,
+  [MOVES.SCISSORS]: <Hand size={28} />
 };
 
 const RESULTS = {
@@ -75,7 +75,7 @@ function App() {
     } else if (roundResult === RESULTS.LOSE) {
       setComputerScore(prev => prev + 1);
       setStreak(0);
-    } // Tie does not break or increase streak
+    }
     
     // Add to history
     setHistory(prev => [
@@ -103,36 +103,36 @@ function App() {
   };
 
   const getResultText = () => {
-    if (!result) return "Make your move!";
-    if (result === RESULTS.WIN) return "You Won!";
-    if (result === RESULTS.LOSE) return "Computer Won!";
-    return "It's a Tie!";
+    if (!result) return "Select a move";
+    if (result === RESULTS.WIN) return "You won";
+    if (result === RESULTS.LOSE) return "Computer won";
+    return "It's a tie";
   };
 
   return (
     <div className="app-container">
       <header className="header">
-        <h1>Roshambo Royale</h1>
-        <p>A beautifully over-engineered rock-paper-scissors experience.</p>
+        <h1>Computer VS You</h1>
+        <p>Rock, Paper, Scissors.</p>
       </header>
 
       <div className="stats-container">
-        <motion.div className="stat-card" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
+        <motion.div className="stat-card" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
           <div className="stat-value">{roundsPlayed}</div>
           <div className="stat-label">Rounds</div>
         </motion.div>
         
-        <motion.div className="stat-card" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
+        <motion.div className="stat-card" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
           <div className="stat-value">{playerScore} - {computerScore}</div>
-          <div className="stat-label">Score (You:Comp)</div>
+          <div className="stat-label">You : Comp</div>
         </motion.div>
         
-        <motion.div className="stat-card streak-card" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
+        <motion.div className="stat-card streak-card" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
           <div className="stat-value streak-value">
-            <Flame size={24} fill={streak > 0 ? "#fbbf24" : "none"} />
+            <Flame size={24} fill={streak > 0 ? "currentColor" : "none"} />
             {streak}
           </div>
-          <div className="stat-label">Current Streak (Best: {bestStreak})</div>
+          <div className="stat-label">Streak (Best {bestStreak})</div>
         </motion.div>
       </div>
 
@@ -141,8 +141,8 @@ function App() {
           
           <motion.div 
             key={result}
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
             className={`result-banner ${!result ? 'result-start' : 'result-' + result}`}
           >
             {getResultText()}
@@ -153,11 +153,11 @@ function App() {
               <span className="stat-label">You</span>
               <motion.div 
                 key={`p-${roundsPlayed}`}
-                initial={{ rotate: -45, scale: 0.5 }}
-                animate={{ rotate: 0, scale: 1 }}
+                initial={{ scale: 0.8, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
                 className={`move-display ${result === RESULTS.WIN ? 'winner' : result === RESULTS.LOSE ? 'loser' : ''}`}
               >
-                {playerChoice ? MOVE_ICONS[playerChoice] : <Shield size={48} opacity={0.3} />}
+                {playerChoice ? MOVE_ICONS[playerChoice] : <Shield size={32} strokeWidth={1.5} />}
               </motion.div>
             </div>
             
@@ -167,11 +167,11 @@ function App() {
               <span className="stat-label">Computer</span>
               <motion.div 
                 key={`c-${roundsPlayed}`}
-                initial={{ rotate: 45, scale: 0.5 }}
-                animate={{ rotate: 0, scale: 1 }}
+                initial={{ scale: 0.8, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
                 className={`move-display ${result === RESULTS.LOSE ? 'winner' : result === RESULTS.WIN ? 'loser' : ''}`}
               >
-                {computerChoice ? MOVE_ICONS[computerChoice] : <Shield size={48} opacity={0.3} />}
+                {computerChoice ? MOVE_ICONS[computerChoice] : <Shield size={32} strokeWidth={1.5} />}
               </motion.div>
             </div>
           </div>
@@ -179,51 +179,54 @@ function App() {
           <div className="controls">
             <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="choice-btn" onClick={() => handlePlay(MOVES.ROCK)}>
               <Gem size={28} />
-              Rock
             </motion.button>
             <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="choice-btn" onClick={() => handlePlay(MOVES.PAPER)}>
               <FileText size={28} />
-              Paper
             </motion.button>
             <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="choice-btn" onClick={() => handlePlay(MOVES.SCISSORS)}>
               <Hand size={28} />
-              Scissors
             </motion.button>
           </div>
 
           <div className="action-buttons">
-            <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="btn btn-danger" onClick={handleReset}>
-              <RotateCcw size={18} />
-              Reset Game
-            </motion.button>
+            <button className="btn btn-danger" onClick={handleReset}>
+              <RotateCcw size={16} />
+              Reset
+            </button>
           </div>
         </div>
 
         <div className="history-panel">
           <div className="history-header">
-            <h2><History size={24} /> Match History</h2>
+            <h2><History size={20} /> History</h2>
           </div>
           
           <div className="history-list">
             <AnimatePresence>
               {history.length === 0 ? (
                 <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="empty-history">
-                  Play a round to see history!
+                  Play a round to start!
                 </motion.div>
               ) : (
                 history.map((item) => (
                   <motion.div 
                     key={item.id}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: 'auto' }}
                     exit={{ opacity: 0, height: 0 }}
                     className={`history-item ${item.result}`}
                   >
                     <div className="history-round">#{item.round}</div>
                     <div className="history-moves">
-                      {MOVE_ICONS[item.playerChoice]} 
-                      <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>vs</span>
-                      {MOVE_ICONS[item.computerChoice]}
+                      {item.playerChoice === MOVES.ROCK && <Gem size={20} />}
+                      {item.playerChoice === MOVES.PAPER && <FileText size={20} />}
+                      {item.playerChoice === MOVES.SCISSORS && <Hand size={20} />}
+                      
+                      <span style={{ fontSize: '0.75rem', fontWeight: 500, color: 'var(--text-muted)' }}>vs</span>
+                      
+                      {item.computerChoice === MOVES.ROCK && <Gem size={20} />}
+                      {item.computerChoice === MOVES.PAPER && <FileText size={20} />}
+                      {item.computerChoice === MOVES.SCISSORS && <Hand size={20} />}
                     </div>
                     <div className="history-result">
                       {item.result === RESULTS.WIN ? 'W' : item.result === RESULTS.LOSE ? 'L' : '-'}
